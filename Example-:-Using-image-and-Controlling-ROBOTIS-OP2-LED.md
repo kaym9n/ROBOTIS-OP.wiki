@@ -167,6 +167,19 @@ int main(int argc, char **argv)
       return 0;
 }
 ```
+Let's break down the above code.
+```
+//set node loop rate
+ros::Rate loop_rate(30);
+
+while ( ros::ok() )
+{
+    …
+    //relax to fit output rate
+    loop_rate.sleep();
+}
+```
+A [ros::Rate](http://docs.ros.org/diamondback/api/rostime/html/classros_1_1Rate.html) object allows you to specify a frequency(in the above code, loop rate is 30hz.) that you would like to loop at. It will keep track of how long it has been since the last call to Rate::sleep(), and sleep for the correct amount of time. 
 
 ###3.3 [color_recognition.cpp](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/color_recognition/src/color_recognition.cpp)
 ```
