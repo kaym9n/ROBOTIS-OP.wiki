@@ -50,3 +50,5 @@ UVC/USB camera driver.
 * height (int, default: 480) : Height of image to request from camera 
 
 * frame_id (string, default: frame) : TF frame representing position, orientation of camera 
+
+* other parameters are described in example.launch.
