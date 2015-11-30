@@ -126,4 +126,155 @@ cv_bridge::CvImagePtr cvImgPtr;
 std_msgs::ColorRGBA colorMsg;
 ros::Publisher colorPub;
 ```
-Subscribe to an image topic "in" and advertise an image topic "out" using [image_transport](wiki.ros.org/image_transport). And Publish topic to control led(colorPub).
+Subscribe to an image topic "in" and advertise an image topic "out" using [image_transport](wiki.ros.org/image_transport). And advertise a color topic to control OP led (colorPub).
+
+###3.2 [color_recognition_main.cpp](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/color_recognition/src/color_recognition_main.cpp)
+```
+#include "color_recognition/color_recognition.h"
+//node main
+int main(int argc, char **argv)
+{
+      //init ros
+      ros::init(argc, argv, "color_recognition_node");
+
+      //create ros wrapper object
+      ColorRecogNode color_node;
+
+      //set node loop rate
+      ros::Rate loop_rate(30);
+
+      ROS_INFO("Start color recongnition .....");
+
+      //node loop
+      while ( ros::ok() )
+      {
+            //if new image , do things
+            if ( color_node.newImage() )
+            {
+                  color_node.process();
+                  color_node.publishImage();
+                  color_node.publishColor();
+            }
+
+            //execute pending callbacks
+            ros::spinOnce();
+
+            //relax to fit output rate
+            loop_rate.sleep();
+      }
+
+      //exit program
+      return 0;
+}
+```
+
+###3.3 [color_recognition.cpp](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/color_recognition/src/color_recognition.cpp)
+```
+#include "color_recognition/color_recognition.h"
+
+ColorRecogNode::ColorRecogNode() : nh(ros::this_node::getName()) , it(this->nh)
+{
+    //sets publishers
+    imagePub = it.advertise("/image_out", 100);
+    colorPub = nh.advertise<std_msgs::ColorRGBA>("/head_led_color", 100);      // for head led
+    // colorPub = nh.advertise<std_msgs::ColorRGBA>("eye_led_color", 100);     // for eye leds
+
+    //sets subscribers
+    imageSubs = it.subscribe("/image_raw", 1, &ColorRecogNode::imageCallback, this);
+
+    //initializes newImageFlag
+    newImageFlag = false;
+}
+ColorRecogNode::~ColorRecogNode()
+{
+}
+bool ColorRecogNode::newImage()
+{
+    if ( newImageFlag )
+    {
+        newImageFlag = false;
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+void ColorRecogNode::process()
+{
+    if(this->imgEncoding != IMG_RGB8) return;
+
+    // get average of rgb value
+    if ( cvImgPtr != NULL )
+    {
+        int _sum_r = 0, _sum_g = 0, _sum_b = 0;
+        for(int _row = start_height; _row < start_height + recog_size; _row++)
+        {
+            for(int _col = start_width; _col < (start_width + recog_size); _col ++)
+            {
+                // split rgb channel
+                cv::Vec3b _bgr_color = cvImgPtr->image.at<cv::Vec3b>(_row, _col);
+                _sum_r += (int) _bgr_color.val[0];
+                _sum_g += (int) _bgr_color.val[1];
+                _sum_b += (int) _bgr_color.val[2];
+            }
+        }
+        colorMsg.r = _sum_r / (recog_size * recog_size);
+        colorMsg.g = _sum_g / (recog_size * recog_size);
+        colorMsg.b = _sum_b / (recog_size * recog_size);
+    }
+}
+void ColorRecogNode::publishImage()
+{
+    int _line_thickness = recog_size * 0.1;
+    int _bg_thickness = _line_thickness + 2;
+
+    // draw a rectangle bg(black)
+    cv::rectangle(cvImgPtr->image,
+            cv::Point(start_width - _line_thickness * 0.5, start_height - _line_thickness * 0.5),
+            cv::Point(start_width + recog_size + _line_thickness, start_height + recog_size + _line_thickness),
+            cv::Scalar(0, 0, 0),
+            _bg_thickness);
+
+    // draw a rectangle
+    cv::rectangle(cvImgPtr->image,
+            cv::Point(start_width - _line_thickness * 0.5, start_height - _line_thickness * 0.5),
+            cv::Point(start_width + recog_size + _line_thickness, start_height + recog_size + _line_thickness),
+            cv::Scalar(colorMsg.r, colorMsg.g, colorMsg.b),
+            _line_thickness);
+
+    // convert OpenCV image to ROS image and publish image
+    imagePub.publish(cvImgPtr->toImageMsg());
+}
+void ColorRecogNode::publishColor()
+{
+    // publish OP_LED message
+    colorPub.publish(colorMsg);
+}
+void ColorRecogNode::imageCallback(const sensor_msgs::Image::ConstPtr & msg)
+{
+    // convert ROS image to OpenCV image
+    try
+    {
+        if ( msg->encoding.compare(sensor_msgs::image_encodings::MONO8) == 0 ) this->imgEncoding = IMG_MONO;
+        if ( msg->encoding.compare(sensor_msgs::image_encodings::RGB8) == 0 ) this->imgEncoding = IMG_RGB8;
+        this->cvImgPtr = cv_bridge::toCvCopy(msg, msg->encoding);
+    }
+    catch (cv_bridge::Exception& e)
+    {
+        ROS_ERROR("cv_bridge exception: %s", e.what());
+        return;
+    }
+
+    image_height = msg->height;
+    image_width = msg->width;
+    recog_size = (int)(image_height * 0.1);
+    start_height = (int)((image_height - recog_size) * 0.5);
+    start_width = (int)((image_width - recog_size) * 0.5);
+
+    // set new image flag
+    this->newImageFlag = true;
+
+    return;
+}
+```
