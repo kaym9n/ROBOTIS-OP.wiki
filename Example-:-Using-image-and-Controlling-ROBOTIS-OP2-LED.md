@@ -114,3 +114,16 @@ Let's break down the above header file.
 Using [image_transport](wiki.ros.org/image_transport) for publishing and subscribing to images in ROS allows you to subscribe to compressed image streams. Remember to include image_transport in your package.xml. 
 
 Includes the header for CvBridge as well as some useful constants and functions related to [image encodings](http://docs.ros.org/api/sensor_msgs/html/namespacesensor__msgs_1_1image__encodings.html). Remember to include cv_bridge in your package.xml. 
+
+```
+//image publisher/subscriber
+image_transport::ImageTransport it;
+image_transport::Publisher imagePub;
+image_transport::Subscriber imageSubs;
+cv_bridge::CvImagePtr cvImgPtr;
+
+// led color publisher
+std_msgs::ColorRGBA colorMsg;
+ros::Publisher colorPub;
+```
+Subscribe to an image topic "in" and advertise an image topic "out" using [image_transport](wiki.ros.org/image_transport). And Publish topic to control led(colorPub).
