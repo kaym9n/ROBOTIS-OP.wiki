@@ -1,6 +1,6 @@
 #OP Camera
 ##1. Description
-A collection of node(let)s that stream images from USB cameras (UVC) and provide CameraInfo messages to consumers. It was modified from [uvc_camera](http://wiki.ros.org/uvc_camera), because camera of ROBOTIS OP is assembled upside down.
+A collection of node(let)s that stream images from USB cameras (UVC) and provide CameraInfo messages to consumers. It was modified from [uvc_camera](http://wiki.ros.org/uvc_camera), because a camera of ROBOTIS OP is assembled upside down.
 
 
 ###1.1 Installation
@@ -28,15 +28,15 @@ $ roslaunch op_camera op_camera.launch
 UVC/USB camera driver.
 
 2.1.1 Subscribed Topics
-* None
+* **None**
 
 2.1.2 Published Topics
-* image_raw (sensor_msgs/Image) : A stream of images from the camera. 
+* **image_raw ([sensor_msgs/Image](http://docs.ros.org/api/sensor_msgs/html/msg/Image.html))** : A stream of images from the camera. 
 
-* camera_info (sensor_msgs/CameraInfo) : Camera intrinsics for images published on camera/image_raw with matching time stamps and frame IDs. If CameraInfo calibration is not available or is incompatible with the current video_mode, uncalibrated data will be provided instead. 
+* **camera_info ([sensor_msgs/CameraInfo](http://docs.ros.org/api/sensor_msgs/html/msg/CameraInfo.html))** : Camera intrinsics for images published on camera/image_raw with matching time stamps and frame IDs. If CameraInfo calibration is not available or is incompatible with the current video_mode, uncalibrated data will be provided instead. 
 
 2.1.3 Services
-* set_camera_info (sensor_msgs/SetCameraInfo) : Set the camera's calibration. 
+* **set_camera_info ([sensor_msgs/SetCameraInfo](http://docs.ros.org/api/sensor_msgs/html/srv/SetCameraInfo.html))** : Set the camera's calibration. 
 
 2.1.4 Parameters
 * camera_info_url (string, default: ) : URL to camera's calibration file. See camera_info_manager. 
