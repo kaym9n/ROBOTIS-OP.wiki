@@ -7,17 +7,23 @@ This package subscribes ROS image(sensor_msgs/Image) and calculates the RGB aver
 
 ###1.1 Installation
 Get source code
+
+```
 $ cd %YOUR_CATKIN_WORKSPACE_HOME%/src
-$ catkin_create_pkg color_recognition roscpp cv_bridge sensor_msgs std_msgs
+
 $ git clone https://github.com/KaymanJung/ROBOTIS-OP.git
-
-
+```
 Build package
+```
 $ cd %YOUR_CATKIN_WORKSPACE_HOME%/
+
 $ catkin_make
+```
 
 ###1.2 Running the package
+```
 $ roslaunch color_recognition color_recognition_op.launch
+```
 
 ##2. Nodes
 ###2.1 color_recognition_node
