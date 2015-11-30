@@ -111,7 +111,7 @@ Let's break down the above header file.
 #include <image_transport/image_transport.h>
 #include <cv_bridge/cv_bridge.h>
 ```
-Using [image_transport](wiki.ros.org/image_transport) for publishing and subscribing to images in ROS allows you to subscribe to compressed image streams. Remember to include image_transport in your package.xml. 
+Using [image_transport](http://wiki.ros.org/image_transport) for publishing and subscribing to images in ROS allows you to subscribe to compressed image streams. Remember to include image_transport in your package.xml. 
 
 Includes the header for CvBridge as well as some useful constants and functions related to [image encodings](http://docs.ros.org/api/sensor_msgs/html/namespacesensor__msgs_1_1image__encodings.html). Remember to include cv_bridge in your package.xml. 
 
