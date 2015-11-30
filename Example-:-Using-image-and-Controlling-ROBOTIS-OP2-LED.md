@@ -28,16 +28,12 @@ $ roslaunch color_recognition color_recognition_op.launch
 ##2. Nodes
 ###2.1 color_recognition_node
 ###2.1.1 Subscribed Topics
-image_raw(sensor_msgs/Image)
+* image_raw(sensor_msgs/Image) : The image topic. Should be remapped to the name of the real image topic.
 
-   The image topic. Should be remapped to the name of the real image topic.
 ###2.1.2 Published Topics
-Image_out(sensor_msgs/Image)
+* Image_out(sensor_msgs/Image) : Output image topic.
 
-   Output image topic.
+* head_led_color(std_msgs::ColorRGBA) : ROBOTIS OP2 led control topic.
 
-head_led_color(std_msgs::ColorRGBA)
-
-   ROBOTIS OP2 led control topic.
 ###2.1.3 Parameters
-   None
+* None
