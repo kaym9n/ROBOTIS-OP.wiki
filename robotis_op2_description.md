@@ -7,7 +7,7 @@ This package contains the descriptions (mechanical, kinematic, visual, etc.) of 
 ##2. Package organization
 * [data/](https://github.com/KaymanJung/ROBOTIS-OP/tree/master/robotis_op2_description/data) contains description of joint name and id.
 * [stl/](https://github.com/KaymanJung/ROBOTIS-OP/tree/master/robotis_op2_description/stl) contains mesh files (.stl,.dae) for visualization and collision properties. 
-* [urdf/](https://github.com/KaymanJung/ROBOTIS-OP/tree/master/robotis_op2_description/urdf) contains urdf descriptions of various parts and the full robot.
+* [urdf/](https://github.com/KaymanJung/ROBOTIS-OP/tree/master/robotis_op2_description/urdf) contains urdf descriptions of the various parts and of the full robot.
 
 ##3. Joint matching table (ID : Joint name)
 * 01 : r_sho_pitch
