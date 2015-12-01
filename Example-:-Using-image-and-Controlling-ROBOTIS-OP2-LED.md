@@ -1,4 +1,4 @@
-# color recognition
+# Color Recognition
 
 ## 1. Process image and control OP LED
 This tutorial describes how to interface ROS and OpenCV by converting ROS images into OpenCV images and how to control OP LED. Included is a sample node that can be used as a template for your own node.
