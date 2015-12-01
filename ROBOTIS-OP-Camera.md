@@ -51,4 +51,4 @@ UVC/USB camera driver.
 
 * frame_id (string, default: frame) : TF frame representing position, orientation of camera 
 
-* other parameters are described in [example.launch](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/op_camera/launch/example.launch).
+* other parameters are described in [example.launch](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/robotis_op_camera/launch/example.launch).
