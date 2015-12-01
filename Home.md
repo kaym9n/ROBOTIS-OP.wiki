@@ -2,7 +2,7 @@
 
 [ROBOTIS OP2 Description](https://github.com/KaymanJung/ROBOTIS-OP/wiki/robotis_op2_description)
 
-[OP Camera](https://github.com/KaymanJung/ROBOTIS-OP/wiki/OP-Camera)
+[ROBOTIS OP Camera](https://github.com/KaymanJung/ROBOTIS-OP/wiki/robotis_op_camera)
 
 [Example : Using image and Controlling ROBOTIS OP2 led](https://github.com/KaymanJung/ROBOTIS-OP/wiki/Example-:-Using-image-and-Controlling-ROBOTIS-OP2-LED)
 
