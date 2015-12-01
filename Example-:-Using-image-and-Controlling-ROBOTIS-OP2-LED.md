@@ -179,7 +179,7 @@ while ( ros::ok() )
     loop_rate.sleep();
 }
 ```
-A [ros::Rate](http://docs.ros.org/diamondback/api/rostime/html/classros_1_1Rate.html) object allows you to specify a frequency that you would like to loop at.(in the above code, a loop rate is 30hz) It will keep track of how long it has been since the last call to Rate::sleep(), and sleep for the correct amount of time. 
+A [ros::Rate](http://docs.ros.org/diamondback/api/rostime/html/classros_1_1Rate.html) object allows you to specify a frequency that you would like to loop at(in the above code, a loop rate is 30hz). It will keep track of how long it has been since the last call to Rate::sleep(), and sleep for the correct amount of time. 
 
 ###3.3 [color_recognition.cpp](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/color_recognition/src/color_recognition.cpp)
 ```
