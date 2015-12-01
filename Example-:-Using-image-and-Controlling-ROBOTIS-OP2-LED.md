@@ -1,5 +1,3 @@
-# Color Recognition
-
 ## 1. Process image and control OP LED
 This tutorial describes how to interface ROS and OpenCV by converting ROS images into OpenCV images and how to control OP LED. Included is a sample node that can be used as a template for your own node.
 
@@ -11,7 +9,7 @@ Get source code
 ```
 $ cd %YOUR_CATKIN_WORKSPACE_HOME%/src
 
-$ git clone https://github.com/KaymanJung/ROBOTIS-OP.git
+$ git clone https://github.com/ROBOTIS-GIT/ROBOTIS-OP.git
 ```
 Build package
 ```
@@ -39,7 +37,7 @@ $ roslaunch color_recognition color_recognition_op.launch
 * None
 
 ##3. Code
-###3.1 [color_recognition.h](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/color_recognition/include/color_recognition/color_recognition.h)
+###3.1 [color_recognition.h](https://github.com/ROBOTIS-GIT/ROBOTIS-OP/blob/master/color_recognition/include/color_recognition/color_recognition.h)
 
 ```
 //std
@@ -128,7 +126,7 @@ ros::Publisher colorPub;
 ```
 Subscribe to an image topic "in" and advertise an image topic "out" using [image_transport](wiki.ros.org/image_transport). And advertise a color topic to control OP led (colorPub).
 
-###3.2 [color_recognition_main.cpp](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/color_recognition/src/color_recognition_main.cpp)
+###3.2 [color_recognition_main.cpp](https://github.com/ROBOTIS-GIT/ROBOTIS-OP/blob/master/color_recognition/src/color_recognition_main.cpp)
 ```
 #include "color_recognition/color_recognition.h"
 //node main
@@ -181,7 +179,7 @@ while ( ros::ok() )
 ```
 A [ros::Rate](http://docs.ros.org/diamondback/api/rostime/html/classros_1_1Rate.html) object allows you to specify a frequency that you would like to loop at(in the above code, a loop rate is 30hz). It will keep track of how long it has been since the last call to Rate::sleep(), and sleep for the correct amount of time. 
 
-###3.3 [color_recognition.cpp](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/color_recognition/src/color_recognition.cpp)
+###3.3 [color_recognition.cpp](https://github.com/ROBOTIS-GIT/ROBOTIS-OP/blob/master/color_recognition/src/color_recognition.cpp)
 ```
 #include "color_recognition/color_recognition.h"
 
@@ -291,3 +289,65 @@ void ColorRecogNode::imageCallback(const sensor_msgs::Image::ConstPtr & msg)
     return;
 }
 ```
+
+Let's break down the above header file.
+```
+ColorRecogNode::ColorRecogNode() : nh(ros::this_node::getName()) , it(this->nh)
+{
+    //sets publishers
+    imagePub = it.advertise("/image_out", 100);
+    colorPub = nh.advertise<std_msgs::ColorRGBA>("/head_led_color", 100);      // for head led
+    // colorPub = nh.advertise<std_msgs::ColorRGBA>("eye_led_color", 100);     // for eye leds
+
+    //sets subscribers
+    imageSubs = it.subscribe("/image_raw", 1, &ColorRecogNode::imageCallback, this);
+
+    //initializes newImageFlag
+    newImageFlag = false;
+}
+```
+Tell the master that we are going to be publishing messages. This lets the master tell any nodes listening on /image_out or /head_led_color that we are going to publish data on that topic. The second argument is the size of our publishing queue. In this case if we are publishing too quickly it will buffer up a maximum of 100 messages before beginning to throw away old ones. 
+
+```
+        for(int _row = start_height; _row < start_height + recog_size; _row++)
+        {
+            for(int _col = start_width; _col < (start_width + recog_size); _col ++)
+            {
+                // split rgb channel
+                cv::Vec3b _bgr_color = cvImgPtr->image.at<cv::Vec3b>(_row, _col);
+
+                _sum_r += (int) _bgr_color.val[0];
+                _sum_g += (int) _bgr_color.val[1];
+                _sum_b += (int) _bgr_color.val[2];
+            }
+        }
+
+        colorMsg.r = _sum_r / (recog_size * recog_size);
+        colorMsg.g = _sum_g / (recog_size * recog_size);
+        colorMsg.b = _sum_b / (recog_size * recog_size);
+```
+[Access specific channel](http://docs.opencv.org/2.4/doc/user_guide/ug_mat.html#accessing-pixel-intensity-values) of [image Mat](http://docs.opencv.org/2.4/doc/tutorials/core/mat_the_basic_image_container/mat_the_basic_image_container.html?highlight=mat#mat), Calculate average values of each channel.
+
+```
+    // convert OpenCV image to ROS image and publish image
+    imagePub.publish(cvImgPtr->toImageMsg());
+```
+To convert a [CvImage](http://physics.nyu.edu/grierlab/manuals/opencv/classCvImage.html) into a [ROS image message](http://docs.ros.org/api/sensor_msgs/html/msg/Image.html), use one the [toImageMsg()](http://docs.ros.org/jade/api/cv_bridge/html/c++/classcv__bridge_1_1CvImage.html#a48a7cc72fa96bdf0180d0306543ceb07) function. If the [CvImage](http://physics.nyu.edu/grierlab/manuals/opencv/classCvImage.html) is one you have allocated youself, don't forget to fill in the [header](http://docs.ros.org/api/std_msgs/html/msg/Header.html) and encoding fields.
+
+```
+    // convert ROS image to OpenCV image
+    try
+    {
+        if ( msg->encoding.compare(sensor_msgs::image_encodings::MONO8) == 0 ) this->imgEncoding = IMG_MONO;
+        if ( msg->encoding.compare(sensor_msgs::image_encodings::RGB8) == 0 ) this->imgEncoding = IMG_RGB8;
+        this->cvImgPtr = cv_bridge::toCvCopy(msg, msg->encoding);
+    }
+    catch (cv_bridge::Exception& e)
+    {
+        ROS_ERROR("cv_bridge exception: %s", e.what());
+        return;
+    }
+```
+When converting a ROS sensor_msgs/Image message into a CvImage, [CvBridge](http://docs.ros.org/jade/api/cv_bridge/html/c++/namespacecv__bridge.html) recognizes two distinct use cases:
+ 1. We want to modify the data in-place. We have to make a copy of the ROS message data. : [toCvCopy](http://docs.ros.org/jade/api/cv_bridge/html/c++/namespacecv__bridge.html#acbf2da402f4d3e505613e95b5a2aed35)
+ 2. We won't modify the data. We can safely share the data owned by the ROS message instead of copying. : [toCvShare](http://docs.ros.org/jade/api/cv_bridge/html/c++/namespacecv__bridge.html#aafa38a1d9be98d9efaefe45fd873133c)
