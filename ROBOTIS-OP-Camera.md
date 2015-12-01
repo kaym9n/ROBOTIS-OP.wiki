@@ -1,6 +1,6 @@
-#OP Camera
+#ROBOTIS OP Camera
 ##1. Description
-A collection of node(let)s that stream images from USB cameras (UVC) and provide CameraInfo messages to consumers. It was modified based on [uvc_camera](http://wiki.ros.org/uvc_camera), because a camera of ROBOTIS OP is assembled upside down.
+A collection of node(let)s that stream images from USB cameras (UVC) and provide CameraInfo messages to users. It was modified base on the [uvc_camera](http://wiki.ros.org/uvc_camera), because ROBOTIS OP's camera is assembled upside down.
 
 
 ###1.1 Installation
