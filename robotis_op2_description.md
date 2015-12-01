@@ -1,6 +1,7 @@
 #Robotis OP2 Description
 ##1. Overview
-This package contains the description (mechanical, kinematic, visual, etc.) of the ROBOTIS OP2.
+This package contains the descriptions (mechanical, kinematic, visual, etc.) of the ROBOTIS OP2.
+
 ![op image](https://github.com/ROBOTIS-GIT/ROBOTIS-Document/blob/master/images/ROBOTIS-OP/op2_image.png)
 
 ##2. Package organization
