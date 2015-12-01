@@ -1,7 +1,7 @@
 #Robotis OP2 Description
 ##1. Overview
 This package contains the description (mechanical, kinematic, visual, etc.) of the ROBOTIS OP2.
-![op image](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/robotis_op2_description/data/op2.png)
+![op image](https://github.com/ROBOTIS-GIT/ROBOTIS-Document/blob/master/images/ROBOTIS-OP/op2_image.png)
 
 ##2. Package organization
 * [data/](https://github.com/KaymanJung/ROBOTIS-OP/tree/master/robotis_op2_description/data) contains description of joint name and id.
