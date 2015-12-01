@@ -20,7 +20,7 @@ $ catkin_make
 
 ###1.2 Running the package
 ```
-$ roslaunch op_camera op_camera.launch
+$ roslaunch robotis_op_camera robotis_op_camera.launch
 ```
 
 ##2. Nodes
