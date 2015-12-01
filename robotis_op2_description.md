@@ -1,5 +1,5 @@
 #Robotis OP2 Description
-##1. Overwiew
+##1. Overview
 This package contains the description (mechanical, kinematic, visual, etc.) of the ROBOTIS OP2.
 ![op image](https://github.com/KaymanJung/ROBOTIS-OP/blob/master/robotis_op2_description/data/op2.png)
 
